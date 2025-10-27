@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processamento de Imagens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/transformacoes/style.css"> 
+</head>
+<body>
+    <h1>Expansao de Histograma</h1>
+    <p>Escolha uma imagem para trabalhar.</p>
+    <div class="galeria">
+        <img src="imagens/barbara.png" alt="Barbara">
+        <img src="imagens/fundo.jpg" alt="Fundo">
+        <img src="imagens/mamografia.png" alt="mamografia">
+        <img src="imagens/lua.jpg" alt="lua">
+        <img src="imagens/sol.jpg" alt="sol">
+    </div>
+    <div class="blocoFlex">
+        <div class="blocoFlex">
+            <div class="bloco">
+                <canvas id="imgAntes"></canvas>
+                <span class="subtitulo">Antes</span>
+            </div>
+            <div class="bloco">
+                <canvas id="histograma"  width="400" height="200"></canvas>
+                <span class="subtitulo">Histograma</span>
+            </div>
+        </div> 
+
+        <div class="blocoBlock">
+            <div class='blocoBlock' id="descricao">
+                <h2>Descrição</h2>
+                <p>Estica o intervalo dos tons de cinza existentes para usar toda a faixa de valores possíveis</p>
+            </div>
+        </div>
+    </div>
+    <div class="blocoBlock">
+        <label for="slider"><h2>Altere o limiar</h2></label>
+        <input type="range" id="slider" min="0" max="255" value="128" title="Altere o limiar">
+        <span id="valor"></span>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script  type="module" src="/transformacoes/pontual/script/expansHistograma.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processamento de Imagens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/transformacoes/style.css"> 
+</head>
+<body>
+    <h1>Warping baseado em campos</h1>
+    <p>Escolha uma imagem para trabalhar.</p>
+    <div class="galeria">
+        <img src="imagens/barbara.png" alt="Barbara">
+        <img src="imagens/fundo.jpg" alt="Fundo">
+        <img src="imagens/mamografia.png" alt="mamografia">
+        <img src="imagens/lua.jpg" alt="lua">
+        <img src="imagens/sol.jpg" alt="sol">
+    </div>
+    <div class="blocoFlex">
+        <div class="blocoFlex">
+            <div class="bloco">
+                <canvas id="imgAntes"></canvas>
+                <span class="subtitulo">Antes</span>
+            </div>
+            <div class="bloco">
+                <canvas id="imgDepois"></canvas>
+                <span class="subtitulo">Depois</span>
+            </div>
+        </div> 
+
+        <div class="blocoBlock">
+            <div class='blocoBlock' id="descricao">
+                <h2>Descrição</h2>
+                <p>Deforma a imagem seguindo um campo vetorial</p>
+            </div>
+        </div>
+    </div>
+    <label>DEFINA P: </label>
+    <input type="number" id="pX" value="0" min="0" max="255"> ,
+    <input type="number" id="pY" value="0" min="0" max="255"><br>
+
+    <label>DEFINA Q: </label>
+    <input type="number" id="qX" value="0" min="0" max="255"> ,
+    <input type="number" id="qY" value="0" min="0" max="255"><br>
+
+    <label>DEFINA P': </label>
+    <input type="number" id="pXp" value="0" min="0" max="255"> ,
+    <input type="number" id="pYp" value="0" min="0" max="255"><br>
+
+    <label>DEFINA Q': </label>
+    <input type="number" id="qXp" value="0" min="0" max="255"> ,
+    <input type="number" id="qYp" value="0" min="0" max="255"><br>
+    <label>DEFINA A: </label>
+    <input type="number" id="a" value="0.001" min="0" step='0.001'max="1"> 
+
+    <label>DEFINA B: </label>
+    <input type="number" id="b" value="2" min="0" step="0.001" max="2"> 
+
+    <label>DEFINA C: </label>
+    <input type="number" id="c" value="0" step="0.001" min="-1" max="1"> 
+    <br>
+    <button id="salvarLinha">Aplicar linhas</button>
+    <button id="resetarImagem">Resetar Imagem</button>
+    <script type="module" src="/transformacoes/espacial/script/warpingCampos.js"></script> 
+</body>
+</html>

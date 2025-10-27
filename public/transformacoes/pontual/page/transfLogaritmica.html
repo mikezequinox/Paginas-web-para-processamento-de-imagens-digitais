@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processamento de Imagens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/transformacoes/style.css"> 
+</head>
+<body>
+    <h1>Transformação logaritmica</h1>
+    <h1>Escolha uma Imagem</h1>
+    <div class="galeria">
+        <img src="imagens/barbara.png" alt="Barbara">
+        <img src="imagens/fundo.jpg" alt="Fundo">
+        <img src="imagens/mamografia.png" alt="mamografia">
+        <img src="imagens/lua.jpg" alt="lua">
+        <img src="imagens/sol.jpg" alt="sol">
+    </div>
+    <div class="blocoFlex">
+        <div class="blocoFlex">
+            <div class="bloco">
+                <canvas id="imgAntes"></canvas>
+                <span class="subtitulo">Antes</span>
+            </div>
+            <div class="bloco">
+                <canvas id="imgDepois"></canvas>
+                <span class="subtitulo">Depois</span>
+            </div>
+        </div> 
+
+        <div class="blocoBlock">
+            <div class='blocoBlock' id="descricao">
+                <h2>Descrição</h2>
+                <p>Utilizamos uma transformação logarítmica para expandir os valores de pixels mais escuros em uma imagem ao mesmo tempo em que comprimimos os valores de nível mais alto.</p>
+            </div>
+        </div>
+    </div>
+    <div class="blocoBlock">
+        <label for="slider"><h2>Altere o c</h2></label>
+        <input type="range" id="slider" min="0" max="10" value="1" step='0.1' title="Altere o c">
+        <span id="valor"></span>
+    </div>
+    <script  type="module" src="/transformacoes/pontual/script/transfLogaritmica.js"></script> 
+</body>
+</html>

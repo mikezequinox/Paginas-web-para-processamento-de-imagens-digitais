@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processamento de Imagens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/transformacoes/style.css"> 
+</head>
+<body>
+    <h1>Convolução</h1>
+    <p>Escolha uma imagem para trabalhar.</p>
+    <div class="galeria">
+        <img src="imagens/barbara.png" alt="Barbara">
+        <img src="imagens/fundo.jpg" alt="Fundo">
+        <img src="imagens/mamografia.png" alt="mamografia">
+        <img src="imagens/lua.jpg" alt="lua">
+        <img src="imagens/sol.jpg" alt="sol">
+    </div>
+    <div class="blocoFlex">
+        <div class="blocoFlex">
+            <div class="bloco">
+                <canvas id="imgAntes"></canvas>
+                <span class="subtitulo">Antes</span>
+            </div>
+            <div class="bloco">
+                <canvas id="imgDepois"></canvas>
+                <span class="subtitulo">Depois</span>
+            </div>
+        </div> 
+
+        <div class="blocoBlock">
+            <div class='blocoBlock' id="descricao">
+                <h2>Descrição</h2>
+                <p>Processa a imagem aplicando uma máscara(kernel) que combina valores vizinhos para produzir vários efeitos</p>
+            </div>
+        </div>
+    </div>
+    <label for="slider"><h2>Altere o offset</h2></label><br>
+    <input type="range" id="slider" min="0" max="100" value="0" title="Altere o offset"><br>
+    <span id="valor"></span><br>
+    <label>DEFINA A PRIMEIRA LINHA DO KERNEL: </label>
+    <input type="number" class='kernel' id="lin0Col0" value="0" min="-10" max="10">
+    <input type="number" class='kernel' id="lin0Col1" value="-1" min="-10" max="10">
+    <input type="number" class='kernel' id="lin0Col2" value="0" min="-10" max="10"><br>
+    <label>DEFINA A SEGUNDA LINHA DO KERNEL: </label>
+    <input type="number" class='kernel' id="lin1Col0" value="-1" min="-10" max="10">
+    <input type="number" class='kernel' id="lin1Col1" value="5" min="-10" max="10">
+    <input type="number" class='kernel' id="lin1Col2" value="-1" min="-10" max="10"><br>
+    <label>DEFINA A TERCEIRA LINHA DO KERNEL: </label>
+    <input type="number" class='kernel' id="lin2Col0" value="0" min="-10" max="10">
+    <input type="number" class='kernel' id="lin2Col1" value="-1" min="-10" max="10">
+    <input type="number" class='kernel' id="lin2Col2" value="0" min="-10" max="10">
+
+    <script type="module" src="/transformacoes/espacial/script/convolucao.js"></script> 
+</body>
+</html>
